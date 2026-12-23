@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzzer</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<main>
+  <div id="rete">○ Collegamento in corso…</div>
+
+  <form id="entra" class="largo" hidden>
+    <h1>Come ti chiami?</h1>
+    <p><input id="nome" maxlength="20" autocomplete="off" placeholder="Il tuo nome" required></p>
+    <button class="largo">Entra</button>
+  </form>
+
+  <section id="gioco" class="largo" hidden>
+    <h1 id="chi"></h1>
+    <button id="buzzer" type="button" disabled>ASPETTA</button>
+    <p id="messaggio" aria-live="polite"></p>
+    <ol id="lista"></ol>
+    <button id="cambia" type="button" class="link">Cambia nome</button>
+  </section>
+</main>
+<script type="module" src="giocatore.js"></script>
+</body>
+</html>

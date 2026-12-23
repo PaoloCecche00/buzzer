@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzzer · Conduttore</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<main>
+  <div id="rete">○ Collegamento in corso…</div>
+  <h1>Conduttore</h1>
+  <div id="collegati"></div>
+  <p id="messaggio" aria-live="polite"></p>
+  <button id="apri" class="largo verde" disabled>Apri il buzzer</button>
+  <div class="riga">
+    <button id="errata" class="rosso" disabled>Risposta errata</button>
+    <button id="nuova" disabled>Nuova domanda</button>
+  </div>
+  <ol id="lista"></ol>
+</main>
+<script type="module" src="conduttore.js"></script>
+</body>
+</html>
