@@ -43,11 +43,41 @@ function mostra() {
   disegnaLista($("lista"), invio ? [] : lista, errate, mioId);
 }
 
+// Suono del buzzer, generato dal telefono (nessun file audio da caricare).
+let audio = null;
+function preparaAudio() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state !== "running") audio.resume();
+  } catch {}
+}
+function suona() {
+  preparaAudio();
+  if (!audio) return;
+  const inizio = audio.currentTime, volume = audio.createGain();
+  volume.gain.setValueAtTime(0.35, inizio);
+  volume.gain.setValueAtTime(0.35, inizio + 0.35);
+  volume.gain.exponentialRampToValueAtTime(0.001, inizio + 0.5);
+  volume.connect(audio.destination);
+  for (const frequenza of [160, 203]) {
+    const nota = audio.createOscillator();
+    nota.type = "sawtooth";
+    nota.frequency.value = frequenza;
+    nota.connect(volume);
+    nota.start(inizio);
+    nota.stop(inizio + 0.5);
+  }
+}
+// I telefoni attivano l'audio solo dopo un tocco: lo preparo al primo.
+for (const evento of ["touchend", "pointerup", "keydown"]) document.addEventListener(evento, preparaAudio);
+
 async function premi() {
   if ($("buzzer").disabled || invio) return;
   const turno = stato.turno;
   invio = true; errore = ""; mostra();
   navigator.vibrate?.(60);
+  suona();
   try {
     await set(ref(db, `clic/${turno}/${mioId}`), { nome, t: serverTimestamp() });
   } catch {
